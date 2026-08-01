@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://finance-consultant.skill/config.schema.json",
+  "title": "FinanceConsultantSkillConfig",
+  "description": "Top-level configuration for the Finance Consultant Skill.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "environment", "logLevel", "featureFlags", "contextPolicy", "llm"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "environment": { "enum": ["development", "staging", "production"] },
+    "logLevel": { "enum": ["trace", "debug", "info", "warn", "error", "fatal"] },
+    "featureFlags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enableChainOfThoughtRouting",
+        "enableSubAdvisorParallelism",
+        "enableToolCaching",
+        "enableContextCompression",
+        "enableStructuredLogging",
+        "enableRagGrounding",
+        "enableGracefulFallback",
+        "maxConcurrentSubAdvisors",
+        "maxSessionHistoryTurns",
+        "riskToleranceEnforcement"
+      ],
+      "properties": {
+        "enableChainOfThoughtRouting": { "type": "boolean" },
+        "enableSubAdvisorParallelism": { "type": "boolean" },
+        "enableToolCaching": { "type": "boolean" },
+        "enableContextCompression": { "type": "boolean" },
+        "enableStructuredLogging": { "type": "boolean" },
+        "enableRagGrounding": { "type": "boolean" },
+        "enableGracefulFallback": { "type": "boolean" },
+        "maxConcurrentSubAdvisors": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "maxSessionHistoryTurns": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "riskToleranceEnforcement": { "type": "boolean" }
+      }
+    },
+    "contextPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["softTokenBudget", "hardTokenBudget", "reservedOutputTokens", "compressionStrategy", "keepRecentTurns"],
+      "properties": {
+        "softTokenBudget": { "type": "integer", "exclusiveMinimum": 0 },
+        "hardTokenBudget": { "type": "integer", "exclusiveMinimum": 0 },
+        "reservedOutputTokens": { "type": "integer", "exclusiveMinimum": 0 },
+        "compressionStrategy": { "enum": ["rolling-window", "summarize-older", "drop-oldest"] },
+        "keepRecentTurns": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "llm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "failover"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/endpoint" },
+        "failover": { "type": "array", "items": { "$ref": "#/$defs/endpoint" } }
+      }
+    },
+    "referencesDir": { "type": "string" },
+    "assetsDir": { "type": "string" }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "provider", "apiKeyEnv", "baseUrl", "parameters"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "provider": { "enum": ["openai", "anthropic", "local", "custom"] },
+        "apiKeyEnv": { "type": "string" },
+        "baseUrl": { "type": "string", "format": "uri" },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model", "temperature", "maxTokens", "topP", "presencePenalty", "frequencyPenalty", "timeoutMs", "maxRetries", "retryBackoffMs"],
+          "properties": {
+            "model": { "type": "string", "minLength": 1 },
+            "temperature": { "type": "number", "minimum": 0, "maximum": 2 },
+            "maxTokens": { "type": "integer", "exclusiveMinimum": 0 },
+            "topP": { "type": "number", "minimum": 0, "maximum": 1 },
+            "presencePenalty": { "type": "number", "minimum": -2, "maximum": 2 },
+            "frequencyPenalty": { "type": "number", "minimum": -2, "maximum": 2 },
+            "timeoutMs": { "type": "integer", "exclusiveMinimum": 0 },
+            "maxRetries": { "type": "integer", "minimum": 0, "maximum": 10 },
+            "retryBackoffMs": { "type": "integer", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://finance-consultant.skill/consultation.schema.json",
+  "title": "FinanceConsultation",
+  "type": "object",
+  "required": ["headlineSummary", "riskToleranceAssessed", "advisorOutputs", "prioritizedRecommendations", "nextSteps", "disclaimers"],
+  "properties": {
+    "headlineSummary": { "type": "string" },
+    "riskToleranceAssessed": { "enum": ["conservative", "moderate", "aggressive"] },
+    "advisorOutputs": { "type": "array", "items": { "$ref": "#/$defs/advisorOutput" } },
+    "prioritizedRecommendations": { "type": "array", "items": { "$ref": "#/$defs/recommendation" } },
+    "nextSteps": { "type": "array", "items": { "type": "string" } },
+    "disclaimers": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "advisorOutput": {
+      "type": "object",
+      "required": ["advisorId", "category", "summary", "findings", "recommendations", "metrics", "confidence", "fallbackUsed"],
+      "properties": {
+        "advisorId": { "type": "string" },
+        "category": { "enum": ["budget-cashflow","debt-management","investing","retirement-tax","insurance-risk","goal-planning"] },
+        "summary": { "type": "string" },
+        "findings": { "type": "array", "items": { "type": "string" } },
+        "recommendations": { "type": "array", "items": { "$ref": "#/$defs/recommendation" } },
+        "metrics": { "type": "object", "additionalProperties": { "type": ["string","number","boolean"] } },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fallbackUsed": { "type": "boolean" }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["title", "rationale", "action", "priority", "references"],
+      "properties": {
+        "title": { "type": "string" },
+        "rationale": { "type": "string" },
+        "action": { "type": "string" },
+        "priority": { "enum": ["low","medium","high"] },
+        "estimatedImpact": { "type": "string" },
+        "references": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

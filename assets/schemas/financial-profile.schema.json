@@ -1,0 +1,81 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://finance-consultant.skill/financial-profile.schema.json",
+  "title": "FinancialProfile",
+  "type": "object",
+  "required": ["clientId", "currency", "riskTolerance", "annualIncomeSources", "monthlyExpenses", "assets", "liabilities", "goals", "insurance", "emergencyFundMonths"],
+  "properties": {
+    "clientId": { "type": "string", "minLength": 1 },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "age": { "type": "integer", "minimum": 0, "maximum": 120 },
+    "riskTolerance": { "enum": ["conservative", "moderate", "aggressive"] },
+    "annualIncomeSources": { "type": "array", "items": {
+      "type": "object",
+      "required": ["name", "amount", "frequency", "taxable"],
+      "properties": {
+        "name": { "type": "string" },
+        "amount": { "type": "number", "minimum": 0 },
+        "frequency": { "enum": ["weekly", "biweekly", "monthly", "quarterly", "annually"] },
+        "taxable": { "type": "boolean" }
+      }
+    }},
+    "monthlyExpenses": { "type": "array", "items": {
+      "type": "object",
+      "required": ["name", "amount", "frequency", "category", "essential"],
+      "properties": {
+        "name": { "type": "string" },
+        "amount": { "type": "number", "minimum": 0 },
+        "frequency": { "enum": ["weekly", "monthly", "quarterly", "annually"] },
+        "category": { "enum": ["housing","transportation","food","utilities","insurance","debt","savings","entertainment","healthcare","education","other"] },
+        "essential": { "type": "boolean" }
+      }
+    }},
+    "assets": { "type": "array", "items": {
+      "type": "object",
+      "required": ["name", "type", "value", "liquid"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "enum": ["cash","checking","savings","investment-brokerage","retirement","real-estate","vehicle","crypto","other"] },
+        "value": { "type": "number", "minimum": 0 },
+        "liquid": { "type": "boolean" }
+      }
+    }},
+    "liabilities": { "type": "array", "items": {
+      "type": "object",
+      "required": ["name", "type", "balance", "apr", "minPayment", "paymentFrequency"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "enum": ["mortgage","auto-loan","student-loan","credit-card","personal-loan","medical","other"] },
+        "balance": { "type": "number", "minimum": 0 },
+        "apr": { "type": "number", "minimum": 0 },
+        "minPayment": { "type": "number", "minimum": 0 },
+        "paymentFrequency": { "enum": ["weekly","monthly","quarterly","annually"] }
+      }
+    }},
+    "goals": { "type": "array", "items": {
+      "type": "object",
+      "required": ["name", "targetAmount", "currentAmount", "targetDate", "priority"],
+      "properties": {
+        "name": { "type": "string" },
+        "targetAmount": { "type": "number", "minimum": 0 },
+        "currentAmount": { "type": "number", "minimum": 0 },
+        "targetDate": { "type": "string" },
+        "priority": { "enum": ["low", "medium", "high"] }
+      }
+    }},
+    "insurance": { "type": "array", "items": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["health","life","disability","auto","home","renters","umbrella","long-term-care"] },
+        "provider": { "type": "string" },
+        "annualPremium": { "type": "number", "minimum": 0 },
+        "coverageLimit": { "type": "number", "minimum": 0 },
+        "deductible": { "type": "number", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    }},
+    "emergencyFundMonths": { "type": "number", "minimum": 0 },
+    "notes": { "type": "string" }
+  }
+}

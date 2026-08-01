@@ -1,0 +1,63 @@
+{
+  "name": "finance-consultant-skill",
+  "version": "1.2.0",
+  "description": "A comprehensive, production-grade personal finance consultant skill with a modular agent architecture, chain-of-thought router, specialized sub-advisors, reusable hooks, and rich financial tools.",
+  "type": "module",
+  "main": "dist/registry/index.js",
+  "types": "dist/registry/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/registry/index.d.ts",
+      "import": "./dist/registry/index.js"
+    },
+    "./agents": {
+      "types": "./dist/agents/index.d.ts",
+      "import": "./dist/agents/index.js"
+    },
+    "./tools": {
+      "types": "./dist/tools/index.d.ts",
+      "import": "./dist/tools/index.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "import": "./dist/hooks/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "import": "./dist/config/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node scripts/clean.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "seed": "node scripts/seed.js",
+    "validate": "node scripts/validate-skill.js",
+    "test": "node tests/formulas.test.mjs && node tests/features.test.mjs && node scripts/validate-skill.js",
+    "demo": "node scripts/demo.js",
+    "diagnostics": "node scripts/diagnostics.js",
+    "setup": "node scripts/setup.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "finance",
+    "personal-finance",
+    "agent",
+    "skill",
+    "advisor",
+    "budget",
+    "investment",
+    "retirement",
+    "llm"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "@types/node": "^20.12.12"
+  }
+}

@@ -1,0 +1,57 @@
+﻿feat: comprehensive personal finance consultant skill (v1.2.0)
+
+A production-grade, open-source personal finance consultation skill with a
+modular agent architecture, deterministic financial tool layer, research
+grounding, RAG, pluggable tax jurisdictions, and session persistence.
+
+Architecture & agents
+- Modular skill-registry pattern: chain-of-thought router (orchestrator)
+  dispatching to 6 specialized sub-advisors (budget-cashflow, debt-management,
+  investing, retirement-tax, insurance-risk, goal-planning).
+- Shared advisor runner: deterministic baseline metrics -> context-budgeted
+  LLM JSON call -> parse -> validate -> graceful fallback -> schema-validate.
+- Provider-agnostic LLM client with retry, exponential backoff, and ordered
+  endpoint failover; injectable LlmTransport.
+
+Tools
+- 13 deterministic, JSON-schema-validated, cacheable financial calculators
+  (net worth, cashflow, emergency fund, snowball/avalanche, amortization,
+  compound growth, retirement projection, savings goals, allocation, tax,
+  insurance, budget, payoff time).
+- Force-merged metrics so numbers are never hallucinated by the LLM.
+
+Reliability & production
+- Graceful deterministic fallbacks at every layer: a schema-valid consultation
+  is always returned, even with zero LLM connectivity.
+- Context-window manager with configurable compression strategies.
+- Structured newline-delimited JSON logging; typed error hierarchy; Result<T>.
+- Type-safe Zod config with env overrides and feature flags.
+- Engine-level FinancialProfile validation with clear StateValidationError.
+- Hook lifecycle with isolated failures + built-in audit/metrics/state-sync/events.
+
+Research grounding (v1.1)
+- RESEARCH-PAPER-KNOWLEDGE-BRAIN.md with 29 curated, applied scientific papers.
+- Machine-readable citation registry; recommendations carry citation:<key>;
+  consultations include a deduplicated citations block.
+
+RAG layer (v1.2)
+- Offline, dependency-free BM25-style retriever over references/domain.
+- Top-k snippets injected into advisor system prompts when enableRagGrounding.
+
+Pluggable tax jurisdictions (v1.2)
+- TaxProviderRegistry: us-federal (default), flat-10, uk-income.
+- tax-estimator tool switches by jurisdiction; config tax.defaultJurisdiction.
+
+Session persistence (v1.2)
+- SessionStore: memory (default), filesystem (zero-dep), sqlite (node:sqlite,
+  Node 22+ with a clear capability error otherwise).
+- Engine saves and resumes sessions by sessionId; Skill.loadSession/listSessions.
+
+Quality & docs
+- Strict TypeScript, no placeholders; dependency-free tests
+  (tests/formulas.test.mjs, tests/features.test.mjs) + integration validation.
+- Diagnostics / pre-flight health check (scripts/diagnostics.js).
+- SKILL.md, README.md, CHANGELOG.md, CONTRIBUTING.md, PROJECT-detail.md,
+  PROJECT-DEVELOPMENT-PHASE-TRACKING.md (16 phases, 100%).
+
+Runtime dependency: zod only. Node >= 18.

@@ -1,0 +1,12 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://finance-consultant.skill/consultation-request.schema.json",
+  "title": "ConsultationRequest",
+  "type": "object",
+  "required": ["query", "profile"],
+  "properties": {
+    "query": { "type": "string", "minLength": 1 },
+    "profile": { "$ref": "financial-profile.schema.json" },
+    "focusAreas": { "type": "array", "items": { "enum": ["budget-cashflow","debt-management","investing","retirement-tax","insurance-risk","goal-planning"] } }
+  }
+}
